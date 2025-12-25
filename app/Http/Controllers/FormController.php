@@ -51,7 +51,8 @@ class FormController extends Controller
         $answers = $request->except(['_token']);
         $answers = $san->castBySchema($schema, $answers);
 
-        // Re-evaluate rules server-side (never trust frontend)
+
+        // Re-evaluate rules server-side
         $state = $engine->evaluate($schema, $answers);
 
         // Apply server-side mutations first
@@ -64,6 +65,7 @@ class FormController extends Controller
         $validator = Validator::make($answers, $rules, $messages);
 
         if ($validator->fails()) {
+
             // Structured errors for JS UI
             if ($request->expectsJson()) {
                 return response()->json([
